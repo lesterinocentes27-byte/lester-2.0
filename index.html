@@ -332,6 +332,8 @@ function frame(){
    if(d<130&&d>0){a.x+=dx/d*(130-d)*.03;a.y+=dy/d*(130-d)*.03;}}
   for(j=i+1;j<N.length;j++){b=N[j];dx=a.x-b.x;dy=a.y-b.y;d=Math.sqrt(dx*dx+dy*dy);
    if(d<120){x.strokeStyle='rgba(242,193,78,'+((1-d/120)*.22).toFixed(3)+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}
+  dx=a.x-m.x;dy=a.y-m.y;d=Math.sqrt(dx*dx+dy*dy);
+  if(d<170){x.strokeStyle='rgba(248,227,163,'+((1-d/170)*.65).toFixed(3)+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(m.x,m.y);x.stroke();}
   x.fillStyle=a.k?'rgba(238,132,150,.85)':'rgba(242,193,78,.7)';
   x.beginPath();x.arc(a.x,a.y,a.k?a.r+1:a.r,0,6.2832);x.fill();}
  for(i=R.length-1;i>=0;i--){a=R[i];a.r+=2.2;a.a-=.022;
