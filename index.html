@@ -70,8 +70,14 @@ footer{padding:32px 0 48px;color:var(--mut);font-size:.9rem;border-top:1px solid
 nav a.on{color:var(--cy);font-weight:600}
 .totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--cy);color:var(--cy);display:grid;place-items:center;text-decoration:none;font-size:1.2rem;opacity:0;pointer-events:none;transition:opacity .2s}
 .totop.show{opacity:1;pointer-events:auto}
+#bg{position:fixed;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero,section,footer{position:relative;z-index:1}
+section[style*="--bg2"]{background:rgba(42,13,20,.62)!important}
+.hero{background:radial-gradient(900px 400px at 85% -10%,rgba(242,193,78,.18),transparent),linear-gradient(180deg,rgba(128,0,0,.6),rgba(42,13,20,.3) 65%,transparent)}
 .tl{margin-top:24px}
 section[id]{scroll-margin-top:56px}
+html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f2c14e' stroke-width='1.5'/%3E%3Cpath d='M16 2v8M16 22v8M2 16h8M22 16h8' stroke='%23f2c14e' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='1.8' fill='%23f2c14e'/%3E%3C/svg%3E") 16 16,crosshair}
+a,button,summary,[data-go]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23f2c14e' fill-opacity='.25' stroke='%23f8e3a3' stroke-width='2'/%3E%3Cpath d='M16 2v8M16 22v8M2 16h8M22 16h8' stroke='%23f8e3a3' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23f8e3a3'/%3E%3C/svg%3E") 16 16,pointer}
 .stage{scroll-margin-top:80px}
 
 .prof{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:24px}
@@ -85,6 +91,7 @@ section[id]{scroll-margin-top:56px}
 </style>
 </head>
 <body id="top">
+<canvas id="bg" aria-hidden="true"></canvas>
 <nav aria-label="Sections"><div class="wrap">
 <a href="#profile">Profile</a><a href="#vision">Vision</a><a href="#competencies">Competencies</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#plan">Action plan</a><a href="#indicators">Success indicators</a><a href="#statement">Statement</a>
 </div></nav>
@@ -99,9 +106,7 @@ section[id]{scroll-margin-top:56px}
 <section id="profile"><div class="wrap">
 <h2>About me</h2>
 <div class="prof">
-<div class="avatar">
-  <img src="profile.png" alt="Lester Tupan Inocentes">
-</div>
+<div class="avatar" aria-hidden="true">LI</div>
 <div>
 <h3 style="font-size:1.5rem;margin-bottom:.2em">Lester Tupan Inocentes</h3>
 <p style="color:var(--cy);margin-bottom:.6em">BSIT Graduate | Aspiring Cybersecurity Specialist</p>
@@ -294,6 +299,55 @@ if('IntersectionObserver' in window){
  var st=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)mark(e.target.id)})},{rootMargin:'-40% 0px -55% 0px'});
  document.querySelectorAll('.stage').forEach(function(x){st.observe(x)});
 }
+})();
+</script>
+<script>
+/* cybersecurity network background that reacts to the mouse */
+(function(){
+var c=document.getElementById('bg'),x=c.getContext('2d'),W,H,N=[],R=[],Q=[],T=[],m={x:-999,y:-999},lr={x:-999,y:-999},
+dpr=Math.min(window.devicePixelRatio||1,2),rm=window.matchMedia('(prefers-reduced-motion:reduce)').matches,run=true;
+function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+ var n=Math.min(Math.round(W*H/13000),120);N=[];
+ for(var i=0;i<n;i++)N.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.3+.8,k:Math.random()<.1});
+ var cn=Math.ceil(W/22);Q=[];for(var q=0;q<cn;q++){var cc=[];for(var z=0;z<8;z++)cc.push(rc());Q.push({x:q*22+4,y:Math.random()*H,s:.7+Math.random()*1.3,st:0,c:cc});}
+ T=[];var wd=['FIREWALL','ENCRYPTION','SOC','SIEM','MFA','PHISHING','CIA TRIAD','VPN','ZERO TRUST','PATCHING','LOGS','IDS/IPS'];
+ for(var t=0;t<(W<600?5:10);t++)T.push({x:Math.random()*W,y:Math.random()*H,vx:.15+Math.random()*.25,w:wd[t%wd.length]});}
+function rc(){return '01ABCDEF23456789'.charAt(Math.floor(Math.random()*16));}
+function frame(){
+ x.clearRect(0,0,W,H);
+ var i,j,a,b,dx,dy,d,k,al;
+ x.font='14px monospace';
+ for(i=0;i<Q.length;i++){a=Q[i];
+  if(!rm){a.y+=a.s;if(a.y>H+140)a.y=-Math.random()*200;var sp=Math.floor(a.y/16);if(sp!==a.st){a.st=sp;a.c.unshift(rc());a.c.pop();}}
+  dx=a.x-m.x;d=(Math.abs(dx)<110&&Math.abs(a.y-m.y)<160)?1:0;
+  for(k=0;k<8;k++){al=(1-k/8)*(d?.6:.13);x.fillStyle='rgba('+(k?'242,193,78':'248,227,163')+','+al.toFixed(3)+')';x.fillText(a.c[k],a.x,a.y-k*16);}}
+ x.font='12px monospace';
+ for(i=0;i<T.length;i++){a=T[i];if(!rm){a.x+=a.vx;if(a.x>W+120)a.x=-120;}
+  dx=a.x-m.x;dy=a.y-m.y;al=Math.sqrt(dx*dx+dy*dy)<160?.75:.2;
+  x.fillStyle='rgba(238,132,150,'+al+')';x.fillText('['+a.w+']',a.x,a.y);}
+ for(i=0;i<N.length;i++){a=N[i];
+  if(!rm){a.x+=a.vx;a.y+=a.vy;
+   if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;
+   dx=a.x-m.x;dy=a.y-m.y;d=Math.sqrt(dx*dx+dy*dy);
+   if(d<130&&d>0){a.x+=dx/d*(130-d)*.03;a.y+=dy/d*(130-d)*.03;}}
+  for(j=i+1;j<N.length;j++){b=N[j];dx=a.x-b.x;dy=a.y-b.y;d=Math.sqrt(dx*dx+dy*dy);
+   if(d<120){x.strokeStyle='rgba(242,193,78,'+((1-d/120)*.22).toFixed(3)+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}
+  x.fillStyle=a.k?'rgba(238,132,150,.85)':'rgba(242,193,78,.7)';
+  x.beginPath();x.arc(a.x,a.y,a.k?a.r+1:a.r,0,6.2832);x.fill();}
+ for(i=R.length-1;i>=0;i--){a=R[i];a.r+=2.2;a.a-=.022;
+  if(a.a<=0){R.splice(i,1);continue;}
+  x.strokeStyle='rgba(248,227,163,'+a.a.toFixed(3)+')';x.lineWidth=1.5;x.beginPath();x.arc(a.x,a.y,a.r,0,6.2832);x.stroke();}
+ if(run&&!rm)requestAnimationFrame(frame);
+}
+window.addEventListener('pointermove',function(e){
+ m.x=e.clientX;m.y=e.clientY;
+ var dx=m.x-lr.x,dy=m.y-lr.y;
+ if(!rm&&dx*dx+dy*dy>2500){lr.x=m.x;lr.y=m.y;R.push({x:m.x,y:m.y,r:4,a:.55});if(R.length>8)R.shift();}
+},{passive:true});
+window.addEventListener('pointerleave',function(){m.x=m.y=-999});
+document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run&&!rm)requestAnimationFrame(frame)});
+window.addEventListener('resize',function(){size();if(rm)frame()});
+size();frame();
 })();
 </script>
 </body>
