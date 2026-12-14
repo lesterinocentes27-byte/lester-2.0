@@ -343,16 +343,6 @@ function frame(){
   x.strokeStyle='rgba(248,227,163,'+a.a.toFixed(3)+')';x.lineWidth=1.5;x.beginPath();x.arc(a.x,a.y,a.r,0,6.2832);x.stroke();}
  if(run&&!rm)requestAnimationFrame(frame);
 }
-window.addEventListener('pointermove',function(e){
- m.x=e.clientX;m.y=e.clientY;
- var dx=m.x-lr.x,dy=m.y-lr.y;
- if(!rm&&dx*dx+dy*dy>2500){lr.x=m.x;lr.y=m.y;R.push({x:m.x,y:m.y,r:4,a:.55});if(R.length>8)R.shift();}
-},{passive:true});
-window.addEventListener('pointerleave',function(){m.x=m.y=-999});
-document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run&&!rm)requestAnimationFrame(frame)});
-window.addEventListener('resize',function(){size();if(rm)frame()});
-size();frame();
-})();
 </script>
 </body>
 </html>
